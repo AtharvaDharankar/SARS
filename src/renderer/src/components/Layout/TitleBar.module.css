@@ -1,0 +1,79 @@
+.titleBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--titlebar-height);
+  background: var(--bg-titlebar);
+  border-bottom: 1px solid var(--border-primary);
+  padding: 0 8px 0 12px;
+  -webkit-app-region: drag;
+  user-select: none;
+  transition: background-color var(--transition-normal);
+  position: relative;
+  z-index: 100;
+}
+
+.appTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.appTitle svg {
+  opacity: 0.7;
+}
+
+.rightSection {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  -webkit-app-region: no-drag;
+}
+
+.scanButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.scanButton:hover:not(:disabled) { background: var(--bg-hover); color: var(--text-primary); }
+.scanButton:disabled { opacity: .75; cursor: default; }
+.scanIconSpinning { animation: scan-spin .9s linear infinite; }
+@keyframes scan-spin { to { transform: rotate(360deg); } }
+
+.windowControls {
+  display: flex;
+  align-items: center;
+  margin-left: 8px;
+}
+
+.windowBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: var(--titlebar-height);
+  color: var(--text-secondary);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  border-radius: 0;
+}
+
+.windowBtn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.windowBtnClose:hover {
+  background: #e81123;
+  color: #ffffff;
+}
